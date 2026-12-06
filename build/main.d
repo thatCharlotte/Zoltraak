@@ -1,4 +1,4 @@
-main.o: /Users/charlotte/Documents/3ds-dev/gameeng/source/main.c \
+main.o: /Users/charlotte/Documents/3ds-dev/Zoltraak/source/main.c \
  /opt/devkitpro/libctru/include/3ds.h \
  /opt/devkitpro/libctru/include/3ds/types.h \
  /opt/devkitpro/libctru/include/3ds/result.h \
@@ -95,7 +95,7 @@ main.o: /Users/charlotte/Documents/3ds-dev/gameeng/source/main.c \
  /opt/devkitpro/libctru/include/3ds/font.h \
  /opt/devkitpro/libctru/include/3ds/gdbhio_dev.h \
  /opt/devkitpro/libctru/include/3ds/3dslink.h \
- /Users/charlotte/Documents/3ds-dev/gameeng/source/lib/lib.h
+ /Users/charlotte/Documents/3ds-dev/Zoltraak/source/lib/lib.h
 /opt/devkitpro/libctru/include/3ds.h:
 /opt/devkitpro/libctru/include/3ds/types.h:
 /opt/devkitpro/libctru/include/3ds/result.h:
@@ -192,4 +192,4 @@ main.o: /Users/charlotte/Documents/3ds-dev/gameeng/source/main.c \
 /opt/devkitpro/libctru/include/3ds/font.h:
 /opt/devkitpro/libctru/include/3ds/gdbhio_dev.h:
 /opt/devkitpro/libctru/include/3ds/3dslink.h:
-/Users/charlotte/Documents/3ds-dev/gameeng/source/lib/lib.h:
+/Users/charlotte/Documents/3ds-dev/Zoltraak/source/lib/lib.h:

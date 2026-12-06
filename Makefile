@@ -1,17 +1,14 @@
-# Check that the devkitPro toolchain is available before doing any work.
 ifeq ($(strip $(DEVKITPRO)),)
 $(error "Please set DEVKITPRO in your environment")
 endif
 
-# Names and folders used by the homebrew build.
-TARGET := hello-world
+TARGET := zoltraak
 BUILD := build
-SOURCES := source source/lib
+SOURCES := source source/lib/ source/lib/playerHandlers/
 DATA :=
-INCLUDES := source/lib
+INCLUDES := source/lib/
 GRAPHICS :=
 
-# The 3DS uses an ARM11 CPU.
 ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -g -Wall -O2 -mword-relocations -ffunction-sections $(ARCH)
 CFLAGS += $(INCLUDE) -D__3DS__
@@ -20,11 +17,6 @@ ASFLAGS := -g $(ARCH)
 LDFLAGS = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 LIBS := -lctru -lm
 LIBDIRS := $(DEVKITPRO)/libctru
-
-# Shown in the Homebrew Launcher.
-APP_TITLE := Zoltraak
-APP_DESCRIPTION := Charlotte's little 3DS game dev library
-APP_AUTHOR := Charlotte
 
 ifeq ($(strip $(DEVKITARM)),)
 $(error "Please set DEVKITARM in your environment")
@@ -35,7 +27,6 @@ include $(DEVKITARM)/3ds_rules
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 
-# First pass: collect source files and prepare the build folder.
 export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(foreach dir,$(SOURCES),$(CURDIR)/$(dir))
@@ -75,7 +66,6 @@ clean:
 
 else
 
-# Second pass: link the executable and package it as a .3dsx app.
 $(OUTPUT).3dsx: $(OUTPUT).elf $(_3DSXDEPS)
 $(OUTPUT).elf: $(OFILES)
 

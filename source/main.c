@@ -1,6 +1,6 @@
 #include <3ds.h>
 #include <stdio.h>
-#include "lib.h"
+#include "lib/lib.h"
 
 int main(void)
 {
@@ -14,7 +14,7 @@ int main(void)
 		hidScanInput();
 		u32 pressedKeys = hidKeysDown();
 
-		playerMovement(pressedKeys);
+		playerMovement(pressedKeys, 1);
 		if (pressedKeys & KEY_START)
 			break;
 
