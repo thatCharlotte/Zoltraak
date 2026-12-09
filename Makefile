@@ -1,6 +1,6 @@
-ifeq ($(strip $(DEVKITPRO)),)
-$(error "Please set DEVKITPRO in your environment")
-endif
+DEVKITPRO ?= /opt/devkitpro
+DEVKITARM ?= $(DEVKITPRO)/devkitARM
+.DEFAULT_GOAL := all
 
 TARGET := zoltraak
 BUILD := build
@@ -18,11 +18,32 @@ LDFLAGS = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 LIBS := -lctru -lm
 LIBDIRS := $(DEVKITPRO)/libctru
 
+TOPDIR ?= $(CURDIR)
+
+.PHONY: all clean help install
+
+help:
+	@echo "Zoltraak Nintendo 3DS build"
+	@echo ""
+	@echo "Targets:"
+	@echo "  make          Build the 3DSX and ELF binaries"
+	@echo "  make install  Install host tools and the devkitPro 3DS packages"
+	@echo "  make clean    Remove build outputs"
+	@echo "  make help     Show this help"
+
+install:
+	@bash scripts/install-deps.sh
+
+ifneq ($(MAKECMDGOALS),install)
+
+ifeq ($(strip $(DEVKITPRO)),)
+$(error "Please set DEVKITPRO in your environment")
+endif
+
 ifeq ($(strip $(DEVKITARM)),)
 $(error "Please set DEVKITARM in your environment")
 endif
 
-TOPDIR ?= $(CURDIR)
 include $(DEVKITARM)/3ds_rules
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
@@ -53,10 +74,8 @@ ifeq ($(strip $(NO_SMDH)),)
 export _3DSXFLAGS += --smdh=$(CURDIR)/$(TARGET).smdh
 endif
 
-.PHONY: all clean
-
 all: $(BUILD)
-	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
+	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile $(OUTPUT).3dsx
 
 $(BUILD):
 	@mkdir -p $@
@@ -70,5 +89,7 @@ $(OUTPUT).3dsx: $(OUTPUT).elf $(_3DSXDEPS)
 $(OUTPUT).elf: $(OFILES)
 
 -include $(DEPSDIR)/*.d
+
+endif
 
 endif

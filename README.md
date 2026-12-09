@@ -6,8 +6,17 @@ I love making libs or stuff to be used as a base.
 
 So this is my Nintendo 3DS game dev lib !
 
+## installation !
 
-btw i don't take PR for dev, but if you find somes issues, i'll appreciate you to reach me via this repository !
+``` …/Zoltraak  main !? ❯  make help
+Zoltraak Nintendo 3DS build
+
+Targets:
+  make          Build the 3DSX and ELF binaries
+  make install  Install host tools and the devkitPro 3DS packages
+  make clean    Remove build outputs
+  make help     Show this help
+```
 
 
-Have a great day.
+if you find somes issues, i'll appreciate you to reach me via this repository !
